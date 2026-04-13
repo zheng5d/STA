@@ -1,0 +1,12 @@
+numpy==1.26.4
+tqdm==4.66.5
+PyYAML==6.0.2
+sentencepiece==0.1.99
+sacrebleu==2.4.3
+nltk==3.8.1
+unbabel-comet==2.2.4
+transformers==4.45.2
+torch==2.4.1
+opencv-python==4.10.0.84
+Pillow==10.4.0
+scikit-image==0.24.0

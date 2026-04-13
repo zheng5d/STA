@@ -1,0 +1,82 @@
+# Basic
+exp_name: sta_vatex_en2zh_v6
+save_dir: save_dir
+seed: 42
+
+# Tokenizer + direction
+spm_model: spm_model
+src_lang: en
+tgt_lang: zh
+
+# VATEX annotations
+train_ann:
+  - train_ann
+val_ann:
+  - val_ann
+
+# Feature directories
+i3d_train_dir: i3d_train_dir
+i3d_val_dir: i3d_val_dir
+vit_train_dir: vit_train_dir
+vit_val_dir: vit_val_dir
+
+# Modality / dataset
+mode: both
+# text/text_only: Text only
+# vit/keyframes_text: Keyframes + Text
+# video/video_text: Video + Text
+# both/all: Keyframes + Video + Text
+fusion_strategy: chaotic  # no_fusion | gate | contrastive | chaotic
+contrastive_loss_weight: 0.1
+contrastive_temperature: 0.07
+max_video_len: 300
+max_text_len: 300
+i3d_stride: 4
+take_last_n: 5
+allow_missing_vit: true
+
+# Train
+epochs: 100
+batch_size: 16
+val_batch_size: 16
+lr: 1.0e-4
+weight_decay: 0.01
+grad_clip: 1.0
+grad_accum_steps: 1
+amp: false
+
+# Dataloader speed
+num_workers: 0
+pin_memory: false
+persistent_workers: false
+prefetch_factor: 2
+cudnn_benchmark: true
+allow_tf32: true
+legacy_speed_profile: true
+
+# Validate / generate
+val_every: 1
+early_stop: 10
+gen_num_beams: 1
+gen_max_length: 200
+gen_min_length: 0
+
+# Save
+save_last: true
+load_best_at_end: true
+
+# Model config (optional override)
+max_position_embeddings: 512
+d_model: 512
+encoder_layers: 6
+video_encoder_layers: 6
+vit_encoder_layers: 6
+decoder_layers: 6
+video_input_dim: 1024
+vit_input_dim: 768
+video_encoder_conformer: true
+use_qformer: false
+use_gate: false
+use_latent: false
+use_cache: true
+use_hss: true

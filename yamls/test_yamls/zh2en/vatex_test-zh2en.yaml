@@ -1,0 +1,52 @@
+# Tokenizer + direction
+spm_model: spm_model
+src_lang: zh
+tgt_lang: en
+
+# VATEX test annotation
+test_ann:
+  - test_ann
+
+# Feature directories
+i3d_test_dir: i3d_test_dir
+vit_test_dir: vit_test_dir
+
+# Inference mode / dataset
+mode: both
+# text/text_only: Text only
+# vit/keyframes_text: Keyframes + Text
+# video/video_text: Video + Text
+# both/all: Keyframes + Video + Text
+fusion_strategy: chaotic  # no_fusion | gate | contrastive | chaotic
+contrastive_loss_weight: 0.1
+contrastive_temperature: 0.07
+max_video_len: 300
+max_text_len: 300
+i3d_stride: 4
+take_last_n: 5
+allow_missing_vit: true
+
+# Loader
+batch_size: 32
+num_workers: 0
+pin_memory: false
+persistent_workers: false
+prefetch_factor: 2
+
+# Generation
+gen_num_beams: 1
+gen_max_length: 200
+gen_min_length: 0
+
+# Checkpoint + output
+model_path: model_path
+train_args_json: train_args_json
+output_jsonl: output_jsonl
+
+
+# Optional overrides (if train_args_json not provided, these defaults will be used)
+# d_model: 512
+# encoder_layers: 6
+# video_encoder_layers: 6
+# vit_encoder_layers: 6
+# decoder_layers: 6
