@@ -44,7 +44,7 @@ STA/
 ├── model/               # STA model components
 ├── train/               # training entrypoints
 ├── test/                # inference entrypoints
-├── evaluation/          # BLEU / METEOR / COMET evaluation
+├── eval/                # BLEU / METEOR / COMET evaluation
 ├── data_process/        # keyframe/I3D/ViT/SPM preprocessing
 ├── scripts/             # launcher scripts
 └── yamls/               # config files
