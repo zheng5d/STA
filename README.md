@@ -13,8 +13,6 @@ Official codebase for:
 
 ![STA framework](assets/STA_framework.png)
 
-> Original vector/PDF figure: [assets/STA_framework.pdf](assets/STA_framework.pdf)
-
 ## Overview
 
 This repository implements a video-guided machine translation framework for resolving semantic ambiguity by jointly modeling:
@@ -23,7 +21,7 @@ This repository implements a video-guided machine translation framework for reso
 - motion features (video / I3D)
 - keyframe spatial features (ViT)
 
-Core ideas from the paper reflected in this codebase:
+Core contributions from the paper reflected in this codebase:
 
 1. **Chaotic Fusion** for robust multimodal integration.
 2. **Causally Aligned Spatio-temporal Attention** for better visual-text alignment under ambiguity.
@@ -31,6 +29,7 @@ Core ideas from the paper reflected in this codebase:
 ## Quick Start
 
 ```bash
+conda create -n vmt python=3.11
 conda activate vmt
 python -m pip install --upgrade pip
 pip install -r requirements.txt
@@ -40,13 +39,15 @@ pip install -r requirements.txt
 
 ```text
 STA/
-├── model/               # STA model components (including dataset modules in model/utils)
+├── data/                # Datasets
+├── assets/              # resource files
+├── model/               # STA model components
 ├── train/               # training entrypoints
 ├── test/                # inference entrypoints
 ├── evaluation/          # BLEU / METEOR / COMET evaluation
 ├── data_process/        # keyframe/I3D/ViT/SPM preprocessing
 ├── scripts/             # launcher scripts
-└── yamls/               # config files (path placeholders)
+└── yamls/               # config files
 ```
 
 ## Data Preparation

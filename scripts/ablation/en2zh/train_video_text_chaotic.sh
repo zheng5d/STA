@@ -2,4 +2,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 ../../../../train/train_from_yaml.py \
-  --config ../../../../yamls/train_yamls/ablation/en2zh/vatex_train-en2zh-exp05-video-text-chaotic.yaml "$@"
+  --config ../../../../yamls/ablation_yamls/en2zh/vatex_train-en2zh-exp05-video-text-chaotic.yaml "$@"
